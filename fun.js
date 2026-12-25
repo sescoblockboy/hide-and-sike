@@ -111,5 +111,10 @@ const FUN = {
   xy(e) { return FUN.rot ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY]; }
 };
 FUN.turn();
+/* no zoom: double taps and pinches never reach the browser while playing. Fields to type in and the menus work as before */
+if (!matchMedia('(pointer:fine)').matches) document.documentElement.classList.add('touch');
+for (const id of ['hud', 'c', 'rep']) for (const n of ['touchstart', 'touchmove', 'touchend']) $(id).addEventListener(n, (e) => { if (!/INPUT/.test(e.target.tagName) && !e.target.closest('#chat') && e.cancelable) e.preventDefault(); }, { passive: false });
+for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
+{ let t = 0; document.addEventListener('touchend', (e) => { const b = e.target.closest && e.target.closest('button,input'), n = e.timeStamp; if (n - t < 350 && !b && e.cancelable) e.preventDefault(); t = n; }, { passive: false }); }
 $('rep').addEventListener('pointerdown', () => FUN.stop()); addEventListener('keydown', (e) => { if (FUN.rp && (e.code === 'Space' || e.code === 'Enter')) FUN.stop(); });
 $('fun').onclick = () => FUN.open(); $('funX').onclick = () => { $('funB').hidden = true; }; $('funB').onclick = (e) => { if (e.target === $('funB')) $('funB').hidden = true; }; $('help').onclick = () => { au(); FUN.how(); };

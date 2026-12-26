@@ -412,7 +412,7 @@ function draw(raw) {
 S.res = GFX.res; const keepG = () => { try { localStorage.setItem('hs-gfx2', Q3 + '|' + S.res + '|' + Date.now()); } catch (e) {} };
 function level(q) {
   Q3 = q; hemi.visible = q < 2; fl.visible = q > 1; if (q < 2) fit(sc); rr.shadowMap.needsUpdate = true; rr.shadowMap.enabled = q > 0; rr.shadowMap.type = q > 1 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; const ms = 2048; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-  sc.environment = sc.userData.env; sun.intensity = MAPNOW.power * [0.82, 0.95, 1][q]; sc.userData.rays.visible = q > 0; for (const o of plants) o.count = Math.ceil(o.userData.all * (o.userData.min >= 1 ? 1 : [Math.max(0.25, o.userData.min * 0.75), Math.max(0.6, o.userData.min), 1][q]));
+  sc.environment = sc.userData.env; sun.intensity = MAPNOW.power * [0.7, 0.76, 1][q]; sc.userData.rays.visible = q > 0; for (const o of plants) o.count = Math.ceil(o.userData.all * (o.userData.min >= 1 ? 1 : [Math.max(0.25, o.userData.min * 0.75), Math.max(0.6, o.userData.min), 1][q]));
   sc.traverse((o) => { if (o.isMesh && o.material && (o.material.isMeshStandardMaterial)) o.material.needsUpdate = true; }); for (const d of S.D) d.m.blob.visible = q < 2; size();
 }
 /* everything that can appear in a match is drawn once while the place opens, so nothing has to be prepared (and stutters) in the middle of the shooting */
@@ -431,7 +431,7 @@ function watch(raw) {
   const i = RES.findIndex((r) => r < S.res - 0.01); if (i > 0) { WA.try = ms; WA.from = S.res; S.res = RES[i]; size(); keepG(); } else if (Q3 > 0) S.nextQ = Q3 - 1; else WA.gap = 28;
 }
 /* never more pixels than this kind of phone or PC can fill, however big the screen is */
-function size() { FUN.turn(); const w = FUN.rot ? innerHeight : innerWidth, h = FUN.rot ? innerWidth : innerHeight, k = Math.min(devicePixelRatio || 1, [1, 1.35, 1.75][Q3], Math.sqrt([7e5, 12e5, 26e5][Q3] / (w * h))) * S.res; if (rr.getPixelRatio() !== k) rr.setPixelRatio(k); rr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function size() { FUN.turn(); const w = FUN.rot ? innerHeight : innerWidth, h = FUN.rot ? innerWidth : innerHeight, k = Math.min(devicePixelRatio || 1, [1, 1.5, 1.75][Q3], Math.sqrt([7e5, 12e5, 26e5][Q3] / (w * h))) * S.res; if (rr.getPixelRatio() !== k) rr.setPixelRatio(k); rr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', size);
 /* the 3D only runs during a game (and a moment after it). Menus are plain pictures and buttons, nothing is drawn behind them */
 let running = false; const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };

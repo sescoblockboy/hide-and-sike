@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div id="board"></div><div id="bar"><div></div><div id="time"></div><div id="tools"><button id="mChat" type="button" hidden></button><button id="mMic" type="button" hidden></button><button id="mView" type="button"></button><button id="mSet" type="button"></button></div></div>
   <div id="pot" hidden></div><div id="log"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="from"></div><div id="hitm"></div><div id="cross" hidden></div><div id="ear"></div>
   <div id="stat"><span id="powr" hidden></span><div id="hrt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 14.500 2 8.200A5.200 5.200 0 0112 6a5.200 5.200 0 0110 2.200C22 14.500 12 21 12 21z"/></svg></div><div id="life"><div id="hp"></div><div id="sh"></div></div><button id="ammo" type="button" aria-label="Reload"></button></div>
-  <div id="ctl"><div id="joy"><div id="knob"></div></div><div id="pad"><button id="bFire" type="button"></button><button id="bAim" type="button"></button><button id="bEat" type="button"></button><button id="bEgg" type="button"></button><button id="bHide" type="button"></button><button id="bFly" type="button"></button></div></div>
+  <div id="ctl"><div id="joy"><div id="knob"></div></div><div id="pad"><button id="bFire" type="button"></button><button id="bAim" type="button"></button><button id="bEat" type="button"></button><button id="bEgg" type="button"></button><button id="bFly" type="button"></button></div></div>
   <form class="line" id="chat" hidden><input id="msg" maxlength="60" autocomplete="off"><button id="send" type="submit"></button></form>
 </div>
 
@@ -152,8 +152,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 #pad{width:200px;height:240px}#pad button{border-radius:20px;width:60px;height:60px}#pad button svg{width:62%;height:62%}
 #pad #bFire{width:98px;height:98px;border-radius:50%;border-width:4px!important;background:radial-gradient(circle at 50% 28%,#ff9d86,#ee3e31 55%,#b81a12)}#pad #bFire svg{width:72%}
 #pad #bEgg{right:108px;bottom:2px;background:linear-gradient(#ffe9c2,#e2b56a 48%,#cf9a48 52%,#b07c2f)}#pad #bFly{right:108px;bottom:72px;background:var(--blue)}
-#pad #bAim{right:19px;bottom:110px}#pad #bHide{right:19px;bottom:180px;background:linear-gradient(#d9a7ff,#a45be8 48%,#8439cf 52%,#6a26ad)}#pad #bEat{right:89px;bottom:142px;width:60px;height:60px;background:var(--green)}
-#pad #bAim.on{background:linear-gradient(#fff,#ffe27a 48%,#ffd23c 52%,#f7b52c)}#pad #bHide.now{color:#fff;animation:beat .45s infinite alternate}
+#pad #bAim{right:19px;bottom:110px}#pad #bEat{right:19px;bottom:180px;width:60px;height:60px;background:var(--green)}
+#pad #bAim.on{background:linear-gradient(#fff,#ffe27a 48%,#ffd23c 52%,#f7b52c)}#pad #bEat.now{color:#fff;animation:beat .45s infinite alternate}
 #bEgg::after{border:2.5px solid var(--edge);background:#ef4438;color:#fff;width:25px;height:25px;line-height:20px;right:-7px;top:-9px}
 #joy{background:radial-gradient(circle,rgba(59,16,32,.15) 40%,rgba(59,16,32,.5));border:4px solid rgba(59,16,32,.75);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3)}#knob{border:4px solid var(--edge);background:radial-gradient(circle at 50% 28%,#ffe9a0,#f7b52c 60%,#d97c12);box-shadow:0 5px 0 rgba(59,16,32,.8)}
 #board{width:146px;background:var(--wood);border:3px solid var(--edge);border-radius:14px;padding:3px 0;box-shadow:inset 0 2px 0 rgba(255,217,226,.6),0 4px 0 rgba(59,16,32,.7);font-size:14px}#board div{margin:2px 4px;border-radius:7px;background:rgba(59,16,32,.42);padding:0 7px}#board .me{background:linear-gradient(#f7b52c,#d97c12);color:#fff}
@@ -221,10 +221,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 @media (max-width:640px){#job{top:calc(var(--st) + 112px)}}
 #rep{position:fixed;top:0;right:0;bottom:0;left:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--st) + 14px) 0 calc(var(--sb) + 18px);box-shadow:inset 0 46px 0 rgba(20,6,12,.86),inset 0 -46px 0 rgba(20,6,12,.86)}#rep[hidden]{display:none}#rep b{font-size:24px;line-height:30px;color:#ffd23c;text-shadow:var(--o);margin-top:-10px}#rep b::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff3b30;margin-right:10px}#rep small{font-size:14px;opacity:.85;margin-bottom:-6px}
 .rp #ctl,.rp #stat,.rp #cross,.rp #job,.rp #log{visibility:hidden}
-.newbie #bAim,.newbie #bEat,.newbie #bEgg,.newbie #bFly{display:none}
+.newbie #bAim,.newbie #bEgg,.newbie #bFly{display:none}
 /* phones: small buttons under the right thumb */
 html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-action:none}
-.touch #bEat{display:none}.touch #pad{transform:none;width:190px;height:160px;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px)}.touch #pad button{width:48px;height:48px;border-radius:16px}.touch #pad #bFire{width:80px;height:80px;border-radius:50%;right:0;bottom:0}.touch #pad #bAim{right:16px;bottom:90px}.touch #pad #bHide{right:74px;bottom:80px}.touch #pad #bFly{right:92px;bottom:22px}.touch #pad #bEgg{right:148px;bottom:2px}
+.touch #pad{transform:none;width:190px;height:160px;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px)}.touch #pad button{width:48px;height:48px;border-radius:16px}.touch #pad #bFire{width:80px;height:80px;border-radius:50%;right:0;bottom:0}.touch #pad #bAim{right:16px;bottom:90px}.touch #pad #bEat{width:48px;height:48px;right:74px;bottom:80px}.touch #pad #bFly{right:92px;bottom:22px}.touch #pad #bEgg{right:148px;bottom:2px}
 .touch #joy{width:104px;height:104px;left:calc(var(--sl) + 24px);bottom:calc(var(--sb) + 22px);opacity:.6}.touch #joy.held{opacity:.9}.touch #joy #knob{width:48px;height:48px;margin:-24px}.newbie.newbie #bAim{display:none}
 /* goals and hens */
 #logo{pointer-events:none}#fun,#help{position:absolute;z-index:2;margin:0!important;height:48px;border-radius:15px;border:3px solid var(--edge);background:var(--gold);box-shadow:inset 0 3px 0 rgba(255,255,255,.65),inset 0 -5px 0 rgba(110,45,0,.42),0 4px 0 var(--edge);color:#fff;font-weight:800;font-size:19px;text-shadow:var(--o)}
@@ -248,15 +248,15 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=6"></script>
-<script src="people.js?v=6"></script>
-<script src="world.js?v=6"></script>
-<script src="maps.js?v=6"></script>
-<script src="crowd.js?v=6"></script>
-<script src="hens.js?v=6"></script>
-<script src="fx.js?v=6"></script>
-<script src="fun.js?v=6"></script>
-<script src="net.js?v=6"></script>
-<script src="game.js?v=6"></script>
+<script src="hen.js?v=7"></script>
+<script src="people.js?v=7"></script>
+<script src="world.js?v=7"></script>
+<script src="maps.js?v=7"></script>
+<script src="crowd.js?v=7"></script>
+<script src="hens.js?v=7"></script>
+<script src="fx.js?v=7"></script>
+<script src="fun.js?v=7"></script>
+<script src="net.js?v=7"></script>
+<script src="game.js?v=7"></script>
 </body>
 </html>

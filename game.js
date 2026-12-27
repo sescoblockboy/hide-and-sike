@@ -445,7 +445,7 @@ function draw(raw) {
   if (Q3 > 1 && ++shN % 2 === 0) rr.shadowMap.needsUpdate = true; if (!S.noDraw) rr.render(sc, cam); FUN.after();
 }
 /* 2: full · 1: phones: fewer pixels and plants · 0: weak phones: simple light, no shadow maps. The game steps down by itself when it is slow */
-S.res = GFX.res; const keepG = () => { try { localStorage.setItem('hs-gfx3', Q3 + '|' + S.res + '|' + Date.now()); } catch (e) {} };
+S.res = GFX.res; const keepG = () => { try { localStorage.setItem('hs-gfx4', Q3 + '|' + S.res + '|' + Date.now()); } catch (e) {} };
 function level(q) {
   Q3 = q; if (q > 1) while (LATE.length) fetchPic(...LATE.pop()); hemi.visible = q < 2; fl.visible = q > 1; if (q < 2) fit(sc); rr.shadowMap.needsUpdate = true; rr.shadowMap.enabled = q > 0; rr.shadowMap.type = q > 1 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; const ms = 2048; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
   sc.environment = sc.userData.env; sun.intensity = MAPNOW.power * [0.7, 0.76, 1][q]; sc.userData.rays.visible = q > 0; for (const o of plants) o.count = Math.ceil(o.userData.all * (o.userData.min >= 1 ? 1 : [Math.max(0.25, o.userData.min * 0.75), Math.max(0.6, o.userData.min), 1][q]));

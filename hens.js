@@ -26,6 +26,7 @@ function makeDove(K) {
   o.leg = []; o.wing = []; for (const s of [-1, 1]) { const l = new THREE.Group(); l.position.set(s * 0.056, 0.16, 0); o.g.add(l); const k = new THREE.Mesh(HG.leg, legM); k.castShadow = Q3 > 1; l.add(k); o.leg.push(l); const w = new THREE.Group(); w.position.set(s * 0.085, 0.33, 0.03); const q = mesh(HG.wing, K.w, 0, 0, 0, w); q.scale.x = s; w.visible = false; c.add(w); o.wing.push(w); }
   o.blob = new THREE.Mesh(blobG, blobM); o.blob.rotation.x = -Math.PI / 2; o.blob.position.y = 0.012; o.blob.visible = Q3 < 2; o.g.add(o.blob); if (Q3 < 2) { fit(o.g); for (const w of o.wing) w.children[0].castShadow = false; } o.g.scale.setScalar(1.15); o.n = [0, 0, 0, 0]; return o;
 }
+const JAB = 0.32;   // a quick peck from the button: down in a blink, then up again
 /* pose: the head stays still while the body walks under it, like a real hen; pecking, scratching, looking round, fluttering */
 function pose(d, dt) {
   const m = d.m, fly = d.flap > 0 || d.gone, e = Math.min(1, dt * 13), T0 = m.n; m.blob.position.y = 0.012 - d.y / 1.15; m.g.position.set(d.x, d.y, d.z); m.g.rotation.y = d.yaw; if (m.blob.visible) { const a = Math.atan2(-sun.position.x, -sun.position.z) - d.yaw; m.blob.rotation.z = a; m.blob.position.x = Math.sin(a) * 0.13; m.blob.position.z = Math.cos(a) * 0.13; } let bx = 0, a = 0, b = 0, c = 0, bz = 0, by = 0;
@@ -37,6 +38,7 @@ function pose(d, dt) {
   else { m.leg.forEach((l) => { l.rotation.x *= 0.8; l.position.y = 0.16; });
     if (d.peck > 0) { d.peck -= dt; const k = Math.pow(Math.abs(Math.sin(d.peck * 6.3)), 0.7); bx = 0.42; a = 0.75 + k * 0.45; b = 0.45 + k * 0.25; c = -0.35; }
     else { d.lk -= dt; if (d.lk < 0) { d.lk = R(0.35, 1.5); d.lt = R(-0.9, 0.9); d.ln = R(-0.15, 0.12); } a = d.ln || 0; c = -a * 0.6; by = d.lt; bx = Math.sin(S.now * 1.7 + d.i) * 0.012; } }
+  if (d.jab > 0) { const u = 1 - d.jab / JAB, k = d.jk = u < 0.2 ? 0.45 + u * 2.75 : Math.pow(1 - (u - 0.2) / 0.8, 0.8); d.jab -= dt; m.body.rotation.x = bx + (0.5 - bx) * k; T0[0] = a + (1.25 - a) * k; T0[1] = b + (0.75 - b) * k; T0[2] = c + (-0.35 - c) * k; T0[3] *= 1 - k; bx = m.body.rotation.x; a = T0[0]; b = T0[1]; c = T0[2]; by = T0[3]; }
   m.body.rotation.x += (bx - m.body.rotation.x) * e; m.body.rotation.z += (bz - m.body.rotation.z) * e; const k2 = d.walk ? 1 : Math.min(1, dt * 18); T0[0] += (a - T0[0]) * k2; T0[1] += (b - T0[1]) * k2; T0[2] += (c - T0[2]) * k2; T0[3] += (by - T0[3]) * Math.min(1, dt * 15);
   m.bn[1].rotation.set(T0[0], T0[3] * 0.2, 0); m.bn[2].rotation.set(T0[1], T0[3] * 0.35, 0); m.bn[3].rotation.set(T0[2] - m.body.rotation.x * 0.6, T0[3] * 0.6, T0[3] * 0.12);
 }

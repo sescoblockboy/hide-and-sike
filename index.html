@@ -135,7 +135,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <claude-share></claude-share><p id="nS"></p>
   <div class="row"><button class="ic" id="nBk" type="button"></button><button class="ic" id="nLv" type="button" hidden></button></div>
 </div>
-<div id="emo" class="emo" hidden></div><div id="dan" class="emo" hidden></div><small id="emoS" hidden></small>
+<div id="emo" class="emo" hidden></div><div id="dan" hidden></div><small id="emoS" hidden></small>
 <div id="rep" hidden><b id="repT"></b><small id="repS"></small></div>
 <div id="funB" hidden role="dialog" aria-modal="true"><div class="wr"><button id="funX" type="button" aria-label="X">✕</button><h3 id="funG"></h3><div id="goals"></div><h3 id="funH"></h3><div id="hens"></div><p id="funP"></p><h3 id="emoH" style="margin-top:12px"></h3><div id="emoL" class="emo"></div></div></div>
 <div id="how" hidden role="dialog" aria-modal="true"><div id="howT"></div><button id="howB" type="button"></button></div>
@@ -201,7 +201,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 #setB{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(59,16,32,.55);padding:20px}#setB[hidden]{display:none}#setB .wr{position:relative;width:min(360px,100%);background:#FFF5EA;border:4px solid var(--edge);border-radius:24px;padding:58px 18px 20px;color:#3B1020}
 /* own keys, only on a computer */
 #setB .wr{max-height:100%;overflow-y:auto}@media (pointer:fine){#setB .wr{width:min(560px,100%)}}#kb{margin-top:8px;border-top:2px solid #F0D2C6;padding-top:10px}#kb h3{margin:0;font-size:18px;color:#D62157}#kb p{margin:2px 0 8px;font-size:14px;color:#7A4A58}#kbL{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}#kbL button{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 6px 0 12px;border-radius:12px;border:2px solid #F0D2C6;background:#fff;color:#3B1020;font-weight:700;font-size:15px;text-shadow:none}#kbL button:hover{border-color:#F2406F}#kbL button.on{background:#FFD9E2;border-color:#F2406F}#kbL kbd{min-width:30px;padding:2px 8px;border-radius:8px;background:#3B1020;color:#fff;font:800 14px system-ui;text-align:center}#kbL .on kbd{background:#F2406F}#kbR{display:block;margin:12px auto 0;min-height:40px;padding:0 18px;border-radius:12px;border:2px solid #F0D2C6;background:#fff;color:#3B1020;font-weight:700;font-size:15px;text-shadow:none}
-#lg{display:flex;align-items:center;height:60px}#lg button{flex:1;min-height:44px;margin-left:12px;border-radius:12px;border:2px solid #F0D2C6;background:#fff;color:#3B1020!important;font-weight:800;font-size:16px;text-shadow:none}#lg button.on{background:#F2406F;border-color:#B3173F;color:#fff!important}@media (pointer:fine){#dan button:hover{background:rgba(247,197,72,.92);color:#3B1020!important}}
+#lg{display:flex;align-items:center;height:60px}#lg button{flex:1;min-height:44px;margin-left:12px;border-radius:12px;border:2px solid #F0D2C6;background:#fff;color:#3B1020!important;font-weight:800;font-size:16px;text-shadow:none}#lg button.on{background:#F2406F;border-color:#B3173F;color:#fff!important}
 #setB label{display:flex;align-items:center;height:60px}#setB i{width:34px;height:34px;color:#D62157;flex:none}#setB svg{width:100%;height:100%;fill:currentColor}#setB i.off{opacity:.35}#setB input{flex:1;min-width:0;height:44px;margin:0 12px;accent-color:#F2406F}#setB b{width:44px;text-align:right;font:800 17px system-ui}#setX{position:absolute;right:12px;top:10px;width:46px;height:46px;border-radius:14px;border:3px solid var(--edge);background:#F2406F;color:#fff;padding:8px}
 /* the room: the same look as Ere Chewe */
 #room{--ink:#3B1020;--ink-2:#7A4A58;--line:#F0D2C6;--cream:#FFF5EA;--cream-2:#FCE8DA;--rose:#F2406F;--rose-deep:#D62157;--blush:#FFD9E2;--blush-2:#FFEDF1;background:var(--cream)!important;color:var(--ink);justify-content:center;overflow-y:auto;font-family:"DM Sans","Noto Sans Ethiopic",system-ui,sans-serif;touch-action:pan-y;padding:18px 16px}
@@ -241,7 +241,7 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #hud #time,#hud #pot{background:rgba(34,22,28,.46);border:0;box-shadow:none;text-shadow:none}#hud #pot{color:#ffe08a}#hud #job,#hud #tip{background:rgba(34,22,28,.5);border:0;box-shadow:none}#hud #job{color:#fff3cf}
 /* celebrations */
 .emo{display:flex;flex-wrap:wrap;justify-content:center}.emo[hidden]{display:none}.emo button{min-height:42px;margin:0 6px 6px 0;padding:0 14px;border-radius:21px;border:2px solid #F0D2C6;background:#fff;color:#3B1020!important;font-weight:800;font-size:15px}.emo button.on{background:#FFD9E2;border-color:#F2406F}#emoL{justify-content:flex-start}
-#emo{position:fixed;left:calc(var(--sl) + 10px);right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 34px);z-index:5}#emo button{background:rgba(34,22,28,.55);border:1.5px solid rgba(255,255,255,.4);color:#fff!important;touch-action:none}#emo button.on{background:rgba(247,197,72,.9);color:#3B1020!important}#dan{position:fixed;z-index:6;right:calc(var(--sr) + 12px);top:calc(var(--st) + 62px);width:330px;max-width:60%;justify-content:flex-end}#dan button{min-height:40px;padding:0 12px;margin:0 0 6px 6px;background:rgba(34,22,28,.72);border:1.5px solid rgba(255,255,255,.4);color:#fff!important;touch-action:none}#dan i{font-style:normal;opacity:.6;margin-right:6px}.cel #dan,.rp #dan{display:none}.newbie #mDan{display:none}#emoS{position:fixed;left:0;right:0;bottom:calc(var(--sb) + 10px);text-align:center;font-size:13px;opacity:.8;z-index:5;pointer-events:none;text-shadow:0 1px 3px #000}#emoS[hidden]{display:none}
+#emo{position:fixed;left:calc(var(--sl) + 10px);right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 34px);z-index:5}#emo button{background:rgba(34,22,28,.55);border:1.5px solid rgba(255,255,255,.4);color:#fff!important;touch-action:none}#emo button.on{background:rgba(247,197,72,.9);color:#3B1020!important}#dan{position:fixed;z-index:6;left:50%;top:50%;touch-action:none;user-select:none;-webkit-user-select:none;animation:danIn .14s ease-out}#dan[hidden]{display:none}@keyframes danIn{from{transform:scale(.8);opacity:0}}#dan svg{position:absolute;width:100%;height:100%}#dan path[data-i]{fill:rgba(34,18,26,.74);stroke:rgba(255,255,255,.22);stroke-width:.6;cursor:pointer;transition:fill .1s}#dan path.on{fill:rgba(242,64,111,.9);stroke:#fff;stroke-width:1.2}#dan circle{fill:rgba(34,18,26,.74);stroke:rgba(255,255,255,.22);stroke-width:.6;cursor:pointer}#dan .x{stroke:#fff;stroke-width:3.6;stroke-linecap:round;opacity:.8;pointer-events:none}#dan i{position:absolute;width:22.5%;height:22.5%;margin:-11.25% 0 0 -11.25%;background:url(t/dance.webp) 0 0/400% 1000%;pointer-events:none}#dan i.on{animation:danGo .72s steps(4) infinite;transform:scale(1.14)}@keyframes danGo{from{background-position-x:0}to{background-position-x:133.333%}}.cel #dan,.rp #dan{display:none}.newbie #mDan{display:none}#emoS{position:fixed;left:0;right:0;bottom:calc(var(--sb) + 10px);text-align:center;font-size:13px;opacity:.8;z-index:5;pointer-events:none;text-shadow:0 1px 3px #000}#emoS[hidden]{display:none}
 .cel #job,.cel #tip,.cel #log,.cel #cross,.cel #board,.cel #clock,.cel #time,.cel #pot,.cel #tools{visibility:hidden}.cel #hud #say{top:calc(var(--st) + 10px);font-size:30px;line-height:34px}.cel.big #hud #say{font-size:60px;line-height:64px}
 /* goals and hens */
 #logo{pointer-events:none}#fun,#help{position:absolute;z-index:2;margin:0!important;height:48px;border-radius:15px;border:3px solid var(--edge);background:var(--gold);box-shadow:inset 0 3px 0 rgba(255,255,255,.65),inset 0 -5px 0 rgba(110,45,0,.42),0 4px 0 var(--edge);color:#fff;font-weight:800;font-size:19px;text-shadow:var(--o)}
@@ -268,16 +268,16 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=16"></script>
-<script src="people.js?v=16"></script>
-<script src="world.js?v=16"></script>
-<script src="maps.js?v=16"></script>
-<script src="crowd.js?v=16"></script>
-<script src="hens.js?v=16"></script>
-<script src="fx.js?v=16"></script>
-<script src="fun.js?v=16"></script>
-<script src="emotes.js?v=16"></script>
-<script src="net.js?v=16"></script>
-<script src="game.js?v=16"></script>
+<script src="hen.js?v=17"></script>
+<script src="people.js?v=17"></script>
+<script src="world.js?v=17"></script>
+<script src="maps.js?v=17"></script>
+<script src="crowd.js?v=17"></script>
+<script src="hens.js?v=17"></script>
+<script src="fx.js?v=17"></script>
+<script src="fun.js?v=17"></script>
+<script src="emotes.js?v=17"></script>
+<script src="net.js?v=17"></script>
+<script src="game.js?v=17"></script>
 </body>
 </html>

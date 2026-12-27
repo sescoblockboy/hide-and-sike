@@ -75,7 +75,7 @@ function mergeStatic() { root.updateMatrixWorld(true); const by = new Map(), pla
 
 
 /* ---------- the farmyard ---------- */
-MAPD.farm = { n: { am: 'ገጠር', en: 'Village' }, sky: 'sky', k: 0.56, sun: [8, 10.5, 9.5], light: '#ffe0b0', power: 2.7, floor: '#8a5a3a', build() {
+MAPD.farm = { n: { am: 'ወልቂጤ', en: 'Welkete' }, sky: 'sky', k: 0.56, sun: [8, 10.5, 9.5], light: '#ffe0b0', power: 2.7, floor: '#8a5a3a', build() {
 const HUTS = [[-7.3, -6.9, 2.15], [7.5, 6.9, 2.05], [7.6, -7.4, 1.55]], TREES = [[-4.7, 4.9, 0.3], [4.6, -4.3, 0.26]], ROCKS = [[-2.6, -5.2, 0.6], [7.9, 0.6, 0.62], [-8.1, -1.0, 0.6], [1.6, 4.3, 0.42]], HAY = [-1.3, 7.3, 1.25, 2.1], CAFE = [0, 0], ENSET = [[-7.9, 7.6], [2.3, -8.3], [-8.4, 2.4], [8.6, -3.2]], POTS = [[-3.6, -1.4, 0.42, 0.95], [-4.25, -1.9, 0.34, 0.75], [-3.4, -2.1, 0.28, 0.6]], CANS = [[3.3, 1.9, 0.27, 0.72], [3.85, 2.25, 0.27, 0.72]], LOG = [2.6, -1.9, 0.5, 2.6], CART = [-3.9, 1.9];
   OBST.push(...[...HUTS.map(([x, z, r]) => [x, z, r * 1.03, 9]), ...TREES.map(([x, z, r]) => [x, z, r * 1.3, 9]), ...ROCKS.map(([x, z, r]) => [x, z, r * 1.02, r * 1.1]), HAY.slice(), [CAFE[0], CAFE[1], 0.62, 0.62], [1.25, 0.75, 0.26, 0.5], [-1.2, 0.7, 0.26, 0.5], [0.1, -1.35, 0.26, 0.5], ...ENSET.map(([x, z]) => [x, z, 0.36, 1.6]), ...POTS.map((p) => p.slice()), ...CANS.map((p) => p.slice()), [CART[0], CART[1], 0.62, 0.95]]);
 for (let i = -2; i <= 2; i++) OBST.push([LOG[0] + Math.cos(LOG[2]) * i * 0.55, LOG[1] - Math.sin(LOG[2]) * i * 0.55, 0.36, 0.66]);

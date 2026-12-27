@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div id="board"></div><div id="bar"><div></div><div id="time"></div><div id="tools"><button id="mChat" type="button" hidden></button><button id="mMic" type="button" hidden></button><button id="mDan" type="button"></button><button id="mView" type="button"></button><button id="mSet" type="button"></button></div></div>
   <div id="pot" hidden></div><div id="log"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="from"></div><div id="hitm"></div><div id="cross" hidden></div><div id="ear"></div>
   <div id="stat"><span id="powr" hidden></span><div id="hrt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 14.500 2 8.200A5.200 5.200 0 0112 6a5.200 5.200 0 0110 2.200C22 14.500 12 21 12 21z"/></svg></div><div id="life"><div id="hp"></div><div id="sh"></div></div><button id="ammo" type="button" aria-label="Reload"></button></div>
-  <div id="ctl"><div id="joy"><div id="knob"></div></div><div id="pad"><button id="bFire" type="button"></button><button id="bAim" type="button"></button><button id="bEat" type="button"></button><button id="bEgg" type="button"></button><button id="bFly" type="button"></button></div></div>
+  <div id="ctl"><div id="joy"><div id="knob"></div></div><div id="pad"><div id="ring" hidden></div><button id="bFire" type="button"></button><button id="bAim" type="button"></button><button id="bEat" type="button"></button><button id="bEgg" type="button"></button><button id="bFly" type="button"></button></div></div>
   <form class="line" id="chat" hidden><input id="msg" maxlength="60" autocomplete="off"><button id="send" type="submit"></button></form>
 </div>
 
@@ -230,11 +230,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 .newbie #bAim,.newbie #bEgg,.newbie #bFly{display:none}
 /* phones: small buttons under the right thumb */
 html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-action:none}
-.touch #pad{transform:none;width:190px;height:160px;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px)}.touch #pad button{width:48px;height:48px;border-radius:16px}.touch #pad #bFire{width:80px;height:80px;border-radius:50%;right:0;bottom:0}.touch #pad #bAim{right:16px;bottom:90px}.touch #pad #bEat{width:48px;height:48px;right:74px;bottom:80px}.touch #pad #bFly{right:92px;bottom:22px}.touch #pad #bEgg{right:148px;bottom:2px}
+.touch #pad{transform:none;width:190px;height:160px;right:calc(var(--sr) + 34px);bottom:calc(var(--sb) + 32px)}.touch #pad button{width:48px;height:48px;border-radius:16px}.touch #pad #bFire{width:80px;height:80px;border-radius:50%;right:0;bottom:0}.touch #pad #bAim{right:16px;bottom:90px}.touch #pad #bEat{width:48px;height:48px;right:74px;bottom:80px}.touch #pad #bFly{right:92px;bottom:22px}.touch #pad #bEgg{right:148px;bottom:2px}
 .touch #joy{width:104px;height:104px;left:calc(var(--sl) + 24px);bottom:calc(var(--sb) + 22px);opacity:.6}.touch #joy.held{opacity:.9}.touch #joy #knob{width:48px;height:48px;margin:-24px}.newbie.newbie #bAim{display:none}
 /* quiet buttons while playing: thin, see-through, one colour. Only shoot is red */
 #hud #tools button,#hud #pad button{background:rgba(34,22,28,.46);border:1.5px solid rgba(255,255,255,.34)!important;box-shadow:none}#hud #tools button svg,#hud #pad button svg{stroke:none}#hud #pad #bFire{background:rgba(214,64,58,.82);border:2px solid rgba(255,255,255,.6)!important}#hud #pad #bAim.on,#hud #pad #bEat.now{background:rgba(247,197,72,.85)}#hud #tools .on{background:rgba(247,197,72,.8)}
 #hud #life{height:12px;border:0;box-shadow:none;background:rgba(34,22,28,.5);border-radius:6px;margin-left:16px}#hud #hp{background:#8cc56a}#hud #hp.low{background:#d8544c}#hud #hrt{width:24px;height:24px;left:-10px;bottom:23px}#hud #hrt svg{width:24px;height:24px;stroke:none;fill:#e0655e;filter:none}
+/* the ring of the shoot stick: the red edge is where it shoots */
+#ring{position:absolute;right:-28px;bottom:-28px;width:136px;height:136px;box-sizing:border-box;border-radius:50%;background:rgba(34,22,28,.3);border:14px solid rgba(214,64,58,.34);box-shadow:0 0 0 1.5px rgba(255,255,255,.3);pointer-events:none}#ring[hidden]{display:none}#ring.hot{border-color:rgba(255,78,60,.8)}.touch #pad #bFire{touch-action:none;transition:transform .12s ease-out;z-index:2}.touch #pad #bFire.held{transition:none;width:64px;height:64px;right:8px;bottom:8px}#hud #pad #bFire[data-hot=hot]{background:#ff4a38}
 #hud #knob{background:rgba(255,255,255,.62);border:0;box-shadow:none}#hud #joy{background:rgba(34,22,28,.2);border:2px solid rgba(255,255,255,.34);box-shadow:none}
 #hud #board{background:rgba(34,22,28,.42);border:0;box-shadow:none;border-radius:12px;padding:4px 0}#hud #board div{background:none;text-shadow:none;font-weight:700}#hud #board .out{opacity:.5}#hud #board .out span{text-decoration:line-through}
 #hud #board .me{background:rgba(255,255,255,.2);color:#ffe08a}
@@ -268,16 +270,16 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=23"></script>
-<script src="people.js?v=23"></script>
-<script src="world.js?v=23"></script>
-<script src="maps.js?v=23"></script>
-<script src="crowd.js?v=23"></script>
-<script src="hens.js?v=23"></script>
-<script src="fx.js?v=23"></script>
-<script src="fun.js?v=23"></script>
-<script src="emotes.js?v=23"></script>
-<script src="net.js?v=23"></script>
-<script src="game.js?v=23"></script>
+<script src="hen.js?v=24"></script>
+<script src="people.js?v=24"></script>
+<script src="world.js?v=24"></script>
+<script src="maps.js?v=24"></script>
+<script src="crowd.js?v=24"></script>
+<script src="hens.js?v=24"></script>
+<script src="fx.js?v=24"></script>
+<script src="fun.js?v=24"></script>
+<script src="emotes.js?v=24"></script>
+<script src="net.js?v=24"></script>
+<script src="game.js?v=24"></script>
 </body>
 </html>

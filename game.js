@@ -460,7 +460,7 @@ function draw(raw) {
   if (Q3 > 1 && ++shN % 2 === 0) rr.shadowMap.needsUpdate = true; if (!S.noDraw) rr.render(sc, cam); FUN.after();
 }
 /* 2: full · 1: phones: fewer pixels and plants · 0: weak phones: simple light, no shadow maps. The game steps down by itself when it is slow */
-S.res = GFX.res; const keepG = () => { try { localStorage.setItem('hs-gfx4', Q3 + '|' + S.res + '|' + Date.now()); } catch (e) {} };
+S.res = GFX.res; const keepG = () => { try { localStorage.setItem('hs-gfx5', Q3 + '|' + S.res + '|' + Date.now()); } catch (e) {} };
 function level(q) {
   Q3 = q; if (q > 1) while (LATE.length) fetchPic(...LATE.pop()); hemi.visible = q < 2; fl.visible = q > 1; if (q < 2) fit(sc); rr.shadowMap.needsUpdate = true; rr.shadowMap.enabled = q > 0; rr.shadowMap.type = q > 1 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; const ms = 2048; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
   sc.environment = sc.userData.env; sun.intensity = MAPNOW.power * [0.7, 0.76, 1][q]; sc.userData.rays.visible = q > 0; for (const o of plants) o.count = Math.ceil(o.userData.all * (o.userData.min >= 1 ? 1 : [Math.max(0.25, o.userData.min * 0.75), Math.max(0.6, o.userData.min), 1][q]));
@@ -475,7 +475,7 @@ function warm() {
 /* keeps it smooth: first fewer pixels (no pause at all); a simpler look comes with the next match, or at once when it is really bad */
 const WA = { gap: GFX.soft ? 28 : 10, t: -1, n: 0, slow: 0, try: 0, stop: false }, RES = [1, 0.85, 0.7];
 function watch(raw) {
-  if (S.lock || document.hidden || raw > 1.5 || !S.on) { WA.t = -0.5; WA.n = 0; return; } WA.t += raw; if (WA.t < 0) return; WA.n++; if (WA.t < 1) return; const ms = WA.t / WA.n * 1000; WA.t = WA.n = 0;
+  if (S.lock || document.hidden || raw > 0.3 || !S.on)   /* longer pauses are a window in the background, not a weak machine */  { WA.t = -0.5; WA.n = 0; return; } WA.t += raw; if (WA.t < 0) return; WA.n++; if (WA.t < 1) return; const ms = WA.t / WA.n * 1000; WA.t = WA.n = 0;
   if (WA.try) { const was = WA.try; WA.try = 0; if (ms > was * 0.93) { if (was > 30 && was < 36) { S.res = WA.from; size(); keepG(); WA.stop = true; return; } } }   // fewer pixels did not help and it runs at a steady 30: the phone itself is saving power, so keep the good picture
   if (WA.gap > 20 && ms < 36) { WA.slow = 0; return; }
   WA.slow = ms > 22 ? WA.slow + 1 : 0; if (ms > 70 && WA.slow > 1 && Q3 > 0) { WA.slow = 0; WA.t = -1.5; level(Q3 - 1); warm(); keepG(); return; } if (WA.slow < 3 || WA.stop) return; WA.slow = 0;

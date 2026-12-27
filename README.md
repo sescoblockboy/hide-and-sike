@@ -7,6 +7,7 @@ A 3D hide and seek game with hens, in the browser. Plain JavaScript and three.js
 - `index.html` screens and styles
 - `game.js` rules, bots, menus, friends (`NET`)
 - `fun.js` how-to pictures, hen jobs, surprises, replay, daily goals, special hens
+- `emotes.js` how the winner celebrates
 - `net.js` direct connection between friends outside Claude. For your own server, set `window.HS_PEER = { host, port, path, secure }` before it
 - `world.js`, `maps.js`, `hen.js`, `hens.js`, `people.js`, `crowd.js`, `fx.js` the 3D world
 - `a`, `b`, `t` pictures

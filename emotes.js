@@ -1,0 +1,66 @@
+/* The winner celebrates: the hen does the whole move itself, the camera goes round it and the crowd shouts. All moves and sounds are made here, nothing is copied.
+   game.js calls EMO at four places: when somebody is the last one, for every picture, for the camera and before the result is shown */
+const EMOS = [
+  { id: 'siu', am: 'ሲዩዩ!', en: 'Siuuu!', len: 4.3 }, { id: 'esk', am: 'እስክስታ', en: 'Eskista', len: 4.6 }, { id: 'flip', am: 'ግልባጭ', en: 'Backflip', len: 4.2 },
+  { id: 'slide', am: 'ሸርተቴ', en: 'Slide', len: 4.6 }, { id: 'bow', am: 'ሰላምታ', en: 'Take a bow', len: 4.4 }, { id: 'spin', am: 'አውሎ ንፋስ', en: 'Tornado', len: 4.2 }
+];
+const EMO = {
+  c: null, cb: null, own() { const k = KEEPS.get('emo', 0) | 0; return EMOS[k] ? k : 0; }, name: (k) => L === 'am' ? EMOS[k].am : EMOS[k].en,
+  reset() { const c = EMO.c; EMO.c = null; EMO.cb = null; $('emo').hidden = $('emoS').hidden = true; document.body.classList.remove('cel'); document.body.classList.remove('big'); if (c && c.d.m) EMO.still(c.d); if (c && c.hid) for (const o of c.hid) if (!o.gone) o.m.g.visible = true; },
+  still(d) { const m = d.m; m.g.rotation.x = m.g.rotation.z = 0; m.body.rotation.y = 0; m.body.position.y = 0.2; m.leg.forEach((l) => { l.rotation.set(0, 0, 0); }); m.wing.forEach((w) => { w.rotation.y = 0; w.visible = false; }); },
+  /* which move this winner likes: chosen on the own phone, bots take any */
+  of(d) { if (d.p.me) return EMO.own(); if (d.p.bot || !NET.room) return Math.random() * EMOS.length | 0; const q = NET.list().find((x) => x.peer === d.p.peer), k = q ? q.presence.em | 0 : 0; return EMOS[k] ? k : 0; },
+  start(i, k) { const d = S.D[i]; if (!d || S.auto) return; EMO.reset(); const c = EMO.c = { d, k: EMOS[k] ? k : 0, t: -1, all: 0, x: d.x, z: d.z, n: 0, hit: {}, w: 0 };
+    /* the side with the most room: the hen runs that way and the camera waits there */
+    let bl = -1; for (let q = 0; q < 24; q++) { const a = q / 24 * 6.283; let l = 0; while (l < 4 && !solid(d.x + Math.sin(a) * (l + 0.2), 0.7, d.z + Math.cos(a) * (l + 0.2)) && Math.abs(d.x + Math.sin(a) * l) < 9.2 && Math.abs(d.z + Math.cos(a) * l) < 9.2) l += 0.2; if (l > bl + 0.1) { bl = l; c.a = a; } }
+    let r = 0; while (r < Math.min(1.2, bl - 1.4) && !blocked(d.x + Math.sin(c.a) * (r + 0.1), d.z + Math.cos(c.a) * (r + 0.1), 0.22)) r += 0.1; c.run = Math.max(0, r); c.far = cl(bl - c.run, 1.05, 1.75);
+    if (d === S.my) { S.role = 'watch'; S.fireHeld = false; S.joy = [0, 0]; $('ctl').hidden = $('stat').hidden = true; } },
+  /* another move, tapped by the winner */
+  go(k) { const c = EMO.c; if (!c || c.all > 11) return; c.k = k; c.t = 0; c.hit = {}; $('say').textContent = ''; document.body.classList.remove('big'); EMO.ui(); },
+  ui() { const c = EMO.c, me = c && c.d === S.my; $('emo').hidden = !me; $('emoS').hidden = !S.end; $('emoS').textContent = FT('skip'); if (me) $('emo').replaceChildren(...EMOS.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = EMO.name(i); b.className = i === c.k ? 'on' : ''; b.addEventListener('pointerdown', (x) => { x.preventDefault(); x.stopPropagation(); if (c.all > 11) return; EMO.go(i); if (NET.room) NET.set({ ce: [S.gid, i, ++c.n] }); }); return b; })); },
+  /* the result waits for the end of the celebration */
+  after(f) { EMO.cb = f; if (!EMO.c) return setTimeout(() => EMO.show(f), 1400); setTimeout(() => EMO.show(f), 15000); EMO.ui(); },
+  show(f) { if (EMO.cb !== f) return; EMO.cb = null; EMO.c && EMO.reset(); f(); S.endT = performance.now() + 2500; },
+  tick(raw) { const c = EMO.c; if (!c) return; const d = c.d; d.walk = false; d.run = d.flap = d.peck = d.seen = d.smoke = 0; d.mv = [0, 0]; d.y = 0; d.x = c.x; d.z = c.z; if (d.nx != null) { d.nx = c.x; d.nz = c.z; }
+    if (FUN.rp) return; const was = c.t; c.t += Math.min(raw, 0.1); c.all += raw; if (was < 0 && c.t >= 0) { document.body.classList.add('cel'); S.shake = 0; EMO.ui(); }
+    if (!d.p.me && d.p.peer && NET.room) { const q = NET.list().find((x) => x.peer === d.p.peer), e = q && q.presence.ce; if (Array.isArray(e) && e[0] === S.gid && EMOS[e[1]] && (e[2] | 0) > c.n) { c.n = e[2] | 0; EMO.go(e[1]); } }
+    if (c.t >= EMOS[c.k].len) { if (EMO.cb) EMO.show(EMO.cb); else { c.t = 0; c.hit = {}; } } },
+  /* a free stage: hens that stand between the camera and the winner, or in his way, are not drawn */
+  stage() { const c = EMO.c, h = c.hid || (c.hid = new Set()), wx = c.x + Math.sin(c.a) * c.run, wz = c.z + Math.cos(c.a) * c.run, vx = cam.position.x - c.x, vz = cam.position.z - c.z, l = vx * vx + vz * vz || 1; for (const o of S.D) { if (o === c.d) continue; if (o.gone) { if (Math.hypot(o.x - wx, o.z - wz) < 2.2) o.m.g.visible = false; continue; } const k = cl(((o.x - c.x) * vx + (o.z - c.z) * vz) / l, 0, 1), r = Math.hypot(o.x - c.x - vx * k, o.z - c.z - vz * k), off = r < (h.has(o) ? 1.05 : 0.85); if (off) h.add(o); else h.delete(o); o.m.g.visible = !off; } },
+  /* once in every round of a move */
+  once(k, t, f) { const c = EMO.c; if (c.t >= t && !c.hit[k]) { c.hit[k] = 1; f(); } },
+  pose() {
+    const c = EMO.c; if (!c || c.t < 0 || FUN.rp) return; const d = c.d, m = d.m, t = c.t, s = Math.sin, sm = (x) => { x = cl(x, 0, 1); return x * x * (3 - 2 * x); };
+    let go = EMOS[c.k].id === 'siu' ? 0 : c.run, side = 0, y = 0, yaw = c.a, bx = 0, by = 0, bz = 0, dip = 0, n1 = 0, n2 = 0, n3 = 0, wing = null, sweep = 0, legs = [0, 0], wide = 0, flip = 0; m.g.rotation.order = 'YXZ';
+    const id = EMOS[c.k].id, X = () => c.x + s(c.a) * go + Math.cos(c.a) * side, Z = () => c.z + Math.cos(c.a) * go - s(c.a) * side;
+    if (id === 'siu') {   // run, jump, turn in the air, land wide with the wings down and back, chest out
+      if (t < 1.05) { const k = t / 1.05; go = c.run * k; const f = t * 21; legs = [s(f) * 0.95, -s(f) * 0.95]; bx = 0.22; n1 = -0.1; wing = -0.15 + s(f) * 0.12; sweep = 0.5; y = Math.abs(s(f)) * 0.03; EMO.once('r', 0.02, () => { for (let i = 0; i < 6; i++) EMO.thud(i * 0.165, 0.1); }); }
+      else if (t < 1.3) { const k = s((t - 1.05) / 0.25 * Math.PI); go = c.run; dip = 0.07 * k; bx = 0.3 * k; n1 = 0.2 * k; wing = -0.7 * k; sweep = 0.6; legs = [-0.3 * k, -0.3 * k]; }
+      else if (t < 2.1) { const u = (t - 1.3) / 0.8; go = c.run + 0.15 * u; y = s(u * Math.PI) * 1.05; yaw += sm(u) * 6.283; bx = -0.2; n1 = -0.25; wing = 1.15 - 0.5 * sm(u * 1.2); wide = 0.25 + 0.2 * u; legs = [0.3, -0.2]; EMO.once('j', 1.3, () => { SFX.wings(); burst(X(), 0.1, Z(), 8, 1.2); }); }
+      else { const u = t - 2.1, q = Math.exp(-u * 7); go = c.run + 0.15; dip = 0.075 * q + 0.012; bx = -0.42 + 0.5 * q; n1 = -0.3 + 0.5 * q; n2 = -0.12; n3 = 0.42 - bx * 0.2; wing = -0.72 + s(u * 34) * 0.05 * Math.exp(-u); sweep = 0.55; wide = 0.5; by = 0; EMO.once('l', 2.1, () => { burst(X(), 0.12, Z(), 26, 3); S.shake = 0.35; EMO.shout(); EMO.thud(0, 0.6); CR.up(1); document.body.classList.add('big'); say(EMO.name(0), 1900, 'good'); }); }
+    } else if (id === 'esk') {   // shoulders and neck, the dance of the highlands
+      const f = t * 12.2, slow = t * 1.9; wing = -0.3 + s(f * 2) * 0.34; sweep = 0.25; by = s(f) * 0.3; bz = s(slow * 1.6) * 0.16; bx = -0.12 + s(slow) * 0.24; n1 = s(f) * 0.24; n2 = -s(f) * 0.2; n3 = -bx * 0.5 + s(f) * 0.1; dip = 0.02 + 0.05 * Math.max(0, s(slow)); yaw += s(t * 1.1) * 0.7; legs = [s(f / 2) * 0.14, -s(f / 2) * 0.14]; EMO.once('d', 0, () => { EMO.drum(4.5, 0.515, [1, 0, 0.5, 0.8, 0, 0.6]); say(EMO.name(1), 1300, 'good'); CR.up(0.8); });
+    } else if (id === 'flip') {
+      const p = 1.4, k = Math.floor(t / p), u = t - k * p; if (u < 0.3) { const q = s(u / 0.3 * Math.PI); dip = 0.08 * q; bx = 0.3 * q; wing = -0.6 * q; sweep = 0.4; } else if (u < 1.1) { const v = (u - 0.3) / 0.8; y = s(v * Math.PI) * 1.15; flip = -6.283 * sm(v); wing = 0.5; legs = [0.6, 0.6]; } else { const q = Math.exp(-(u - 1.1) * 9); dip = 0.07 * q; bx = -0.25 + 0.4 * q; n1 = -0.2; wing = 0.75 - q; wide = 0.25; }
+      EMO.once('u' + k, k * p + 0.3, () => SFX.wings()); EMO.once('v' + k, k * p + 1.1, () => { EMO.thud(0, 0.45); burst(X(), 0.1, Z(), 14, 2); CR.up(0.9); if (!k) say(EMO.name(2), 1300, 'good'); });
+    } else if (id === 'slide') {   // the legs walk forwards, the hen glides backwards
+      const p = 1.15, k = Math.floor(t / p), u = (t % p) / p, w = k % 2 ? 1 : -1; side = w * (0.42 - 0.84 * sm(u)); yaw += w * 1.57; const f = t * 8.5; legs = [s(f) * 0.6, -s(f) * 0.6]; bx = 0.1; n1 = s(f * 2) * 0.18; n2 = -s(f * 2) * 0.12; wing = -0.75; sweep = 0.3; EMO.once('d', 0, () => { EMO.drum(4.5, 0.46, [1, 0.3, 0.8, 0.3]); say(EMO.name(3), 1300, 'good'); });
+    } else if (id === 'bow') {
+      const p = 1.4, k = Math.min(2, Math.floor(t / p)), u = (t - k * p) / p, q = s(cl(u * 1.15, 0, 1) * Math.PI); yaw += [-0.75, 0.75, 0][k] * sm(u * 5) + (k ? [-0.75, -0.75, 0.75][k] * (1 - sm(u * 5)) : 0); bx = 0.62 * q - 0.12; n1 = 0.35 * q - 0.1; n3 = 0.25 * q; wing = 0.25 + 0.15 * q; sweep = 0.35 * q; legs = [0.25 * q, -0.25 * q]; EMO.once('b' + k, k * p + 0.35, () => { burst(X(), 0.9, Z(), 12, 1.4); CR.up(0.9); if (!k) say(EMO.name(4), 1300, 'good'); SFX.got(1 + k); });
+    } else {
+      const v = cl(t / 3, 0, 1), a = v * v * (3 - 2 * v) * 31.4; if (t < 3) { yaw += a; wing = 0.12 + 0.3 * s(v * Math.PI); y = 0.16 * s(v * Math.PI); bz = 0.1; for (let i = 1; i < 6; i++) EMO.once('f' + i, i * 0.5, () => { burst(X(), 0.45, Z(), 10, 2.4); SFX.wings(); }); } else { const q = Math.exp(-(t - 3) * 1.6); bz = s(t * 9) * 0.32 * q; bx = Math.cos(t * 7) * 0.15 * q; n1 = s(t * 8) * 0.3 * q; wing = -0.2; wide = 0.25; EMO.once('z', 3, () => { SFX.coo(); CR.up(0.9); }); } EMO.once('s', 0.1, () => say(EMO.name(5), 1300, 'good'));
+    }
+    const h = 0.38, H = h * (1 - Math.cos(flip)), B = -h * s(flip); m.g.position.set(X() + s(yaw) * B, y + H, Z() + Math.cos(yaw) * B); m.g.rotation.set(flip, yaw, 0); m.blob.position.y = 0.012 - (y + H) / 1.15; m.blob.visible = Q3 < 2 && !flip;
+    m.body.position.y = 0.2 - dip; m.body.rotation.set(bx, by, bz); m.bn[1].rotation.set(n1, 0, 0); m.bn[2].rotation.set(n2, 0, 0); m.bn[3].rotation.set(n3, 0, 0); m.leg.forEach((l, i) => { l.rotation.set(legs[i], 0, i ? wide : -wide); l.position.y = 0.16 - dip * 0.35; });
+    m.wing.forEach((w, i) => { w.visible = wing !== null; if (wing !== null) w.rotation.set(0, i ? sweep : -sweep, i ? wing : -wing); }); c.px = X(); c.py = y; c.pz = Z(); EMO.stage();
+  },
+  cam() { const c = EMO.c; if (!c || c.t < 0 || c.px == null) return false; const a = c.a + Math.sin(c.all * 0.7) * 0.3, r = c.far, land = c.k === 0 && c.t > 2.1 ? Math.exp(-(c.t - 2.1) * 2.5) : 0, bx = c.x + Math.sin(c.a) * c.run, bz = c.z + Math.cos(c.a) * c.run; let b = 0.6; while (b < r && !solid(bx + Math.sin(a) * b, 0.75, bz + Math.cos(a) * b)) b += 0.1; S.shake = Math.max(0, (S.shake || 0) - 0.02); const q = S.shake * 0.12; cam.position.set(bx + Math.sin(a) * b + R(-q, q), 0.62 + R(-q, q), bz + Math.cos(a) * b); cam.lookAt(c.px * 0.6 + bx * 0.4, 0.36 + c.py * 0.62, c.pz * 0.6 + bz * 0.4); gun.visible = false; const f = cl(62 - b * 4, 50, 60) - land * 9; if (Math.abs(cam.fov - f) > 0.1) { cam.fov = f; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); cp.copy(cam.position); return true; },
+  /* ---------- sounds, made from plain tones ---------- */
+  thud(t, v) { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), a = AC.currentTime + t; o.frequency.setValueAtTime(150, a); o.frequency.exponentialRampToValueAtTime(48, a + 0.14); g.gain.setValueAtTime(v, a); g.gain.exponentialRampToValueAtTime(0.001, a + 0.2); o.connect(g).connect(VOL.sfx()); o.start(a); o.stop(a + 0.22); },
+  drum(len, bar, hits) { const n = hits.length; for (let i = 0; i * bar / n * 2 < len; i++) { const v = hits[i % n]; if (v) EMO.thud(i * bar / n * 2, v * 0.5); } },
+  /* a whole crowd: "s", then a bright vowel that closes to a long "uuu" */
+  shout() { if (!AC) return; noise(0, 0.2, 5200, 0.8, 0.3); const a = AC.currentTime + 0.1, f = AC.createBiquadFilter(), g = AC.createGain(), n = weak ? 5 : 10; f.type = 'lowpass'; f.Q.value = 5; f.frequency.setValueAtTime(2300, a); f.frequency.exponentialRampToValueAtTime(420, a + 0.42); g.gain.setValueAtTime(0.0001, a); g.gain.linearRampToValueAtTime(0.5 / Math.sqrt(n), a + 0.07); g.gain.setValueAtTime(0.5 / Math.sqrt(n), a + 1); g.gain.exponentialRampToValueAtTime(0.001, a + 1.7); f.connect(g).connect(VOL.sfx()); for (let i = 0; i < n; i++) { const o = AC.createOscillator(), b = R(118, 235), s = a + R(0, 0.05); o.type = 'sawtooth'; o.frequency.setValueAtTime(b * 1.12, s); o.frequency.linearRampToValueAtTime(b * 1.28, s + 0.25); o.frequency.linearRampToValueAtTime(b * 0.86, s + 1.6); o.connect(f); o.start(s); o.stop(a + 1.75); } },
+  /* choose the own celebration, in the purple panel */
+  pick() { $('emoH').textContent = L === 'am' ? 'ስታሸንፍ የምትጨፍረው' : 'Your winning move'; $('emoL').replaceChildren(...EMOS.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = EMO.name(i); b.className = i === EMO.own() ? 'on' : ''; b.onclick = () => { KEEPS.set('emo', i); SFX.eat(); FUN.tell(); EMO.pick(); }; return b; })); }
+};
+document.addEventListener('pointerdown', (e) => { if (EMO.cb && EMO.c && EMO.c.t > 0.5 && !e.target.closest('#emo') && !e.target.closest('#tools')) EMO.show(EMO.cb); });

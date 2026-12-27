@@ -20,7 +20,12 @@ const mesh = (g, m, x, y, z, p, sh = true) => { const o = new THREE.Mesh(g, m); 
 const tex = (w, h, draw, rx, ry) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rx) t.repeat.set(rx, ry || rx); t.anisotropy = 4; return t; };
 const mgr = new THREE.LoadingManager(), TL = new THREE.TextureLoader(mgr);
 let root = new THREE.Group(); sc.add(root); const PIC = {};
-const pic = (f, o = {}) => { const key = f + JSON.stringify(o); if (PIC[key]) return PIC[key]; const t = PIC[key] = TL.load('a/' + f); if (!o.raw) t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; if (o.rep) t.repeat.set(o.rep[0], o.rep[1]); t.anisotropy = weak ? 1 : Q3 > 1 ? 8 : 2; return t; };
+/* small pictures on phones and normal PCs, the big ones only on the best level. Until a picture has arrived its own average colour is shown, so nobody has to wait for the internet.
+   The bump pictures (-n) are only fetched when a level uses them */
+const AVG = {addis: '#75a5d2', alley: '#a18e84', asph: '#424446', bark: '#635a42', brick: '#644a3c', conc: '#565654', earth: '#6e4228', night: '#4b4752', rock: '#7c7a63', sky: '#658ad4', street: '#b0b8a1', thatch: '#917043', tin: '#595851', wood: '#8b7a6e'}, LATE = [], dot1 = (c) => { const k = document.createElement('canvas'); k.width = k.height = 1; if (c) { const g = k.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, 1, 1); } return k; };
+const small = (f) => Q3 < 2 && f.endsWith('.jpg') ? f.replace(/(-s)?\.jpg$/, '-s.webp') : f;
+const fetchPic = (t, f) => TL.load('a/' + f, (x) => { t.image = x.image; t.needsUpdate = true; });
+const pic = (f, o = {}) => { const key = f + JSON.stringify(o); if (PIC[key]) return PIC[key]; const t = PIC[key] = new THREE.Texture(dot1(o.raw ? '#8080ff' : AVG[f.replace(/(-s)?\.jpg$/, '')])); t.needsUpdate = true; if (o.raw && Q3 < 2) LATE.push([t, f]); else fetchPic(t, small(f)); if (!o.raw) t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; if (o.rep) t.repeat.set(o.rep[0], o.rep[1]); t.anisotropy = weak ? 1 : Q3 > 1 ? 8 : 2; return t; };
 /* weak phones: the same colours and pictures with much simpler light (worked out per corner, not per pixel). hemi stands in for the light of the sky */
 const hemi = new THREE.HemisphereLight(0xffffff, 0x8a7060, 1); hemi.visible = false; sc.add(hemi);
 /* one calm look for everything: strong colours are turned down, things far away melt into the air (mist_), hens stay the clearest thing in the picture */

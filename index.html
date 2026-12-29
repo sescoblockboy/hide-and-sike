@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div id="wet"></div><div id="blood"></div><div id="flash"></div>
   <div id="job" hidden><i id="jobA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 10h-5v10H9V12H4z"/></svg></i><span id="jobT"></span><div id="jobF"></div></div>
   <div id="board"></div><div id="bar"><div></div><div id="time"></div><div id="tools"><button id="mChat" type="button" hidden></button><button id="mMic" type="button" hidden></button><button id="mDan" type="button"></button><button id="mView" type="button"></button><button id="mSet" type="button"></button></div></div>
-  <div id="pot" hidden></div><div id="log"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="from"></div><div id="hitm"></div><div id="ko" role="status"><b id="koT"></b><small id="koS"></small></div><div id="cross" hidden></div><div id="ear"></div>
+  <div id="pot" hidden></div><div id="log"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="from"></div><div id="hitm"></div><div id="goal" hidden></div><div id="resc" hidden><b></b><div><i></i></div></div><div id="ko" role="status"><b id="koT"></b><small id="koS"></small></div><div id="cross" hidden></div><div id="ear"></div>
   <div id="stat"><span id="powr" hidden></span><div id="hrt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 14.500 2 8.200A5.200 5.200 0 0112 6a5.200 5.200 0 0110 2.200C22 14.500 12 21 12 21z"/></svg></div><div id="life"><div id="hp"></div><div id="sh"></div></div><button id="ammo" type="button" aria-label="Reload"></button></div>
   <div id="ctl"><div id="joy"><div id="knob"></div></div><div id="pad"><button id="bFire" type="button"></button><button id="bAim" type="button"></button><button id="bEat" type="button"></button><button id="bEgg" type="button"></button><button id="bFly" type="button"></button></div></div>
   <form class="line" id="chat" hidden><input id="msg" maxlength="60" autocomplete="off"><button id="send" type="submit"></button></form>
@@ -143,7 +143,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div class="row"><button class="ic" id="nBk" type="button"></button><button class="ic" id="nLv" type="button" hidden></button></div>
 </div>
 <div id="who" hidden></div><div id="emo" class="emo" hidden></div><div id="dan" hidden></div><small id="emoS" hidden></small>
-<button id="nx" type="button" hidden></button><div id="conf" aria-hidden="true"></div>
+<button id="nx" type="button" hidden></button><div id="dread" aria-hidden="true"></div><div id="cnt" hidden></div><div id="conf" aria-hidden="true"></div>
 <div id="rep" hidden><b id="repT"></b><small id="repS"></small></div>
 <div id="funB" hidden role="dialog" aria-modal="true"><div class="wr"><button id="funX" type="button" aria-label="X">✕</button><h3 id="funG"></h3><div id="goals"></div><h3 id="funH"></h3><div id="hens"></div><p id="funP"></p><h3 id="emoH" style="margin-top:12px"></h3><div id="emoL" class="emo"></div></div></div>
 <div id="how" hidden role="dialog" aria-modal="true"><div id="howT"></div><button id="howB" type="button"></button></div>
@@ -258,6 +258,16 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 /* phones: the settings side by side, so that everything is on one screen, and less in the way while playing */
 .touch #setB{padding:8px calc(var(--sr) + 10px) 8px calc(var(--sl) + 10px)}.touch #setB .wr{width:min(680px,100%);display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;padding:16px 70px 16px 18px;align-items:center;touch-action:pan-x pan-y}.touch #setB .wr>*{min-width:0;margin:0}.touch #setB #setX{position:absolute}.touch #setB label{height:50px;grid-column:1}.touch #setB #lg{grid-column:1}.touch #setB .sen{grid-column:2}.touch #setB .sen+.sen{grid-row:2}.touch #setB label+label+*{grid-row:3}.touch #setB label:nth-of-type(1),.touch #setB label:nth-of-type(1)~.sen:nth-of-type(2){grid-row:1}.touch #setB label:nth-of-type(2){grid-row:2}.touch #setB #edG{grid-column:2;grid-row:3}.touch #setB #kb{display:none}
 .touch #hud #board{width:104px;font-size:11.5px;line-height:1.3;border-radius:10px;padding:3px 0}.touch #hud #tip{font-size:13px;line-height:1.3;padding:5px 12px;max-width:calc(100% - 300px)}.touch #hud #job{font-size:14px;padding:3px 12px 3px 6px}
+/* the three ways to play */
+#modes{display:flex;justify-content:center;margin:0 0 8px}#modes[hidden]{display:none}#modes button{display:flex;align-items:center;min-height:46px;padding:0 14px 0 9px;margin:0 4px;border-radius:15px;border:3px solid var(--edge);background:rgba(59,16,32,.82);color:#ffe9d6;font-weight:800;font-size:15px;white-space:nowrap}#modes svg{width:24px;height:24px;margin-right:6px;fill:currentColor}#modes .sel{background:var(--gold);color:#fff;text-shadow:var(--o);box-shadow:0 3px 0 var(--edge)}#maps.house{display:none!important}
+#goal{position:absolute;left:50%;top:calc(var(--st) + 8px);transform:translateX(-50%);display:flex;align-items:center;padding:2px 14px;border-radius:14px;background:rgba(34,22,28,.6);font:800 26px/1.35 "Baloo 2",system-ui;white-space:nowrap}#goal[hidden]{display:none}#goal i{margin:0 9px;font-style:normal;opacity:.6}#goal .mine{border-bottom:3px solid currentColor;line-height:1.1}#goal span{width:21px;height:25px;margin:2px 3px}#goal svg{width:100%;height:100%;fill:#8ee04a}#goal .c svg{fill:#ff5a4d}
+.mode #job,.mode #pot{display:none!important}.mode #tip{top:calc(var(--st) + 56px)!important}.din #ammo,.din #bAim,.din #hrt,.din #hitm,.cook #bEat,.cook #bEgg{display:none!important}.din:not(.cook) #cross{display:none}.din #hp{background:#ffd23c!important}.din #hp.low{background:#ff5a4d!important}
+#board .t0 span{color:#ff8c80}#board .t1 span{color:#86c0ff}#board .hu span{color:#ff8c80}#board .cg span{color:#ffd23c;text-decoration:underline}
+#dread{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,0%),rgba(190,0,16,.75),rgba(120,0,10,.28) 26%,rgba(0,0,0,0) 52%),radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 45%,rgba(40,0,4,.8))}
+#mapN #modes button{font-size:13px;padding:0 9px 0 6px;margin:0 3px}#mapN #modes svg{width:20px;height:20px;margin-right:4px}.din.newbie #bFly,.din.newbie:not(.cook) #bEgg{display:block}
+.mode #say{font-size:clamp(20px,4.2vw,34px)!important;top:24%!important;line-height:1.15;padding:0 18%}
+#cnt{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#12070a;pointer-events:none}#cnt[hidden]{display:none}#cnt small{font-size:22px;font-weight:800;color:#ffd9b8}#cnt b{font:900 110px/1 "Baloo 2",system-ui;color:#ff5a4d}
+#resc{position:absolute;left:50%;top:62%;transform:translateX(-50%);width:190px;text-align:center}#resc[hidden]{display:none}#resc b{font-size:16px;text-shadow:var(--o)}#resc div{height:14px;border-radius:8px;border:2px solid var(--edge);background:rgba(34,22,28,.7);overflow:hidden}#resc i{display:block;height:100%;width:0;background:#8ee04a}
 /* the game as an app */
 #app{position:absolute;z-index:2;left:calc(var(--sl) + 14px);bottom:calc(var(--sb) + 12px);margin:0!important;display:flex;align-items:center;min-height:50px;padding:0 16px 0 10px;border-radius:16px;border:3px solid var(--edge);background:var(--green);color:#fff;font-weight:800;font-size:17px;text-shadow:var(--o);box-shadow:0 4px 0 var(--edge)}#app[hidden]{display:none}#app svg{width:26px;height:26px;margin-right:8px;fill:#fff}
 #appB{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(59,16,32,.6);padding:10px}#appB[hidden]{display:none}#appB .wr{position:relative;width:min(680px,100%);max-height:100%;overflow:auto;background:#FFF5EA;border:4px solid var(--edge);border-radius:24px;padding:16px;color:#3B1020;text-align:center}#appB h3{margin:4px 52px 14px;font-size:21px;line-height:1.2;color:#D62157}#appX{position:absolute;right:12px;top:10px;width:46px;height:46px;border-radius:14px;border:3px solid var(--edge);background:#F2406F;padding:9px}#appX svg{width:100%;height:100%}
@@ -299,16 +309,17 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=30"></script>
-<script src="people.js?v=30"></script>
-<script src="world.js?v=30"></script>
-<script src="maps.js?v=30"></script>
-<script src="crowd.js?v=30"></script>
-<script src="hens.js?v=30"></script>
-<script src="fx.js?v=30"></script>
-<script src="fun.js?v=30"></script>
-<script src="emotes.js?v=30"></script>
-<script src="net.js?v=30"></script>
-<script src="game.js?v=30"></script>
+<script src="hen.js?v=31"></script>
+<script src="people.js?v=31"></script>
+<script src="world.js?v=31"></script>
+<script src="maps.js?v=31"></script>
+<script src="crowd.js?v=31"></script>
+<script src="hens.js?v=31"></script>
+<script src="fx.js?v=31"></script>
+<script src="fun.js?v=31"></script>
+<script src="emotes.js?v=31"></script>
+<script src="net.js?v=31"></script>
+<script src="house.js?v=31"></script>
+<script src="game.js?v=31"></script>
 </body>
 </html>

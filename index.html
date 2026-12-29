@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hide &amp; Sike"><link rel="apple-touch-icon" href="t/icon.png">
 <title>Hide and Sike</title>
 <meta name="claude:search" content="A competitive 3D hide and shoot game with six places: Addis Ababa, an Ethiopian taxi terminal, a night city, a graffiti block, a street court and an Ethiopian village, with a cheering crowd. Five players look like the hens and hide among real hens; everyone has a rifle and egg bombs, one round, one life, and the most points wins. First or third person view, joystick or WASD, against bots or with friends who have the page open, with chat and nearby voice. Small hen jobs, one surprise in each match (a dog, rain or corn), a replay of who got you, daily goals and special hens to win. Similar to prop hunt and hidden-in-plain-sight games.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Unbounded:wght@800&family=DM+Sans:wght@700;800&family=Noto+Sans+Ethiopic:wght@600;900&display=swap">
@@ -106,6 +107,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <label><i id="vsI"></i><input id="vS" type="range" min="0" max="100" step="5"><b id="vsN"></b></label>
   <label><i id="vmI"></i><input id="vM" type="range" min="0" max="100" step="5"><b id="vmN"></b></label>
   <div id="lg"><i id="lgI"></i><button id="lgA" type="button" lang="am">አማርኛ</button><button id="lgE" type="button" lang="en">English</button></div>
+  <div class="sen"><span id="sT0"></span><div><button id="sM0" type="button" aria-label="-">−</button><input id="sR0" type="range" min="20" max="300" step="5"><button id="sP0" type="button" aria-label="+">+</button><b id="sN0"></b></div></div>
+  <div class="sen"><span id="sT1"></span><div><button id="sM1" type="button" aria-label="-">−</button><input id="sR1" type="range" min="20" max="300" step="5"><button id="sP1" type="button" aria-label="+">+</button><b id="sN1"></b></div></div>
   <button id="edG" type="button" hidden></button>
   <div id="kb" hidden><h3 id="kbT"></h3><p id="kbH"></p><div id="kbL"></div><button id="kbR" type="button"></button></div></div></div>
 <div id="edB" hidden><span id="edT"></span><div><button id="edM" type="button">−</button><button id="edP" type="button">+</button><button id="edR" type="button"></button><button id="edO" type="button"></button></div></div>
@@ -248,6 +251,11 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #end:not([hidden]) #stars svg:not(.off){animation:st .4s both cubic-bezier(.3,1.8,.5,1)}#end #stars svg:nth-child(1){animation-delay:.2s!important}#end #stars svg:nth-child(2){animation-delay:.42s!important;--y:-14px;--z:1.2}#end #stars svg:nth-child(3){animation-delay:.64s!important}@keyframes st{0%{opacity:0;transform:scale(2.6) rotate(-40deg)}100%{opacity:1;transform:translateY(var(--y,0)) scale(var(--z,1))}}#end:not([hidden]) #rank div{animation:rk .3s both}@keyframes rk{0%{opacity:0;transform:translateX(24px)}}
 .nxh{display:flex;align-items:center;margin-bottom:5px}.nxh img{width:38px;height:30px;object-fit:contain;filter:brightness(0) invert(1);opacity:.85}.nxh div{flex:1;height:15px;margin:0 8px;border:2px solid var(--edge);border-radius:9px;background:#5c1a30;overflow:hidden}.nxh i{display:block;height:100%;background:linear-gradient(#ffe36a,#f7a11c);transition:width .9s cubic-bezier(.2,.8,.3,1)}.nxh b{font-size:14px}
 @media (prefers-reduced-motion:reduce){#ko.on{animation-name:kc}@keyframes kc{0%,85%{opacity:1}100%{opacity:0}}#end #stars svg,#end #rank div{animation:none!important}}
+/* how fast looking is */
+.sen{padding:4px 0}.sen span{display:block;font-weight:800;font-size:15px}.sen div{display:flex;align-items:center}.sen button{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid #F0D2C6;background:#fff;color:#3B1020;font-weight:800;font-size:24px;line-height:1;text-shadow:none}#setB .sen input{margin:0 8px}#setB .sen b{width:52px}
+/* phones: the settings side by side, so that everything is on one screen, and less in the way while playing */
+.touch #setB{padding:8px calc(var(--sr) + 10px) 8px calc(var(--sl) + 10px)}.touch #setB .wr{width:min(680px,100%);display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;padding:16px 70px 16px 18px;align-items:center;touch-action:pan-x pan-y}.touch #setB .wr>*{min-width:0;margin:0}.touch #setB #setX{position:absolute}.touch #setB label{height:50px;grid-column:1}.touch #setB #lg{grid-column:1}.touch #setB .sen{grid-column:2}.touch #setB .sen+.sen{grid-row:2}.touch #setB label+label+*{grid-row:3}.touch #setB label:nth-of-type(1),.touch #setB label:nth-of-type(1)~.sen:nth-of-type(2){grid-row:1}.touch #setB label:nth-of-type(2){grid-row:2}.touch #setB #edG{grid-column:2;grid-row:3}.touch #setB #kb{display:none}
+.touch #hud #board{width:104px;font-size:11.5px;line-height:1.3;border-radius:10px;padding:3px 0}.touch #hud #tip{font-size:13px;line-height:1.3;padding:5px 12px;max-width:calc(100% - 300px)}.touch #hud #job{font-size:14px;padding:3px 12px 3px 6px}
 /* moving the buttons */
 #edG{display:block;width:100%;min-height:48px;margin-top:6px;border-radius:14px;border:2px solid #B3173F;background:#F2406F;color:#fff;font-weight:800;font-size:17px;text-shadow:none}#edG[hidden]{display:none}
 #edB{position:fixed;z-index:61;left:50%;top:calc(var(--st) + 10px);transform:translateX(-50%);padding:10px 14px 12px;border-radius:18px;background:rgba(34,18,26,.93);border:1.5px solid rgba(255,255,255,.4);color:#fff;text-align:center;white-space:nowrap;transition:opacity .15s}#edB[hidden]{display:none}#edB span{display:block;font-weight:700;font-size:15px;margin-bottom:8px}#edB div{display:flex;justify-content:center}#edB button{min-width:46px;min-height:44px;margin:0 4px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:16px;text-shadow:none}#edM,#edP{font-size:24px!important}#edB #edO{background:#3f9c46}
@@ -285,16 +293,16 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=28"></script>
-<script src="people.js?v=28"></script>
-<script src="world.js?v=28"></script>
-<script src="maps.js?v=28"></script>
-<script src="crowd.js?v=28"></script>
-<script src="hens.js?v=28"></script>
-<script src="fx.js?v=28"></script>
-<script src="fun.js?v=28"></script>
-<script src="emotes.js?v=28"></script>
-<script src="net.js?v=28"></script>
-<script src="game.js?v=28"></script>
+<script src="hen.js?v=29"></script>
+<script src="people.js?v=29"></script>
+<script src="world.js?v=29"></script>
+<script src="maps.js?v=29"></script>
+<script src="crowd.js?v=29"></script>
+<script src="hens.js?v=29"></script>
+<script src="fx.js?v=29"></script>
+<script src="fun.js?v=29"></script>
+<script src="emotes.js?v=29"></script>
+<script src="net.js?v=29"></script>
+<script src="game.js?v=29"></script>
 </body>
 </html>

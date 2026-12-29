@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div id="wet"></div><div id="blood"></div><div id="flash"></div>
   <div id="job" hidden><i id="jobA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 10h-5v10H9V12H4z"/></svg></i><span id="jobT"></span><div id="jobF"></div></div>
   <div id="board"></div><div id="bar"><div></div><div id="time"></div><div id="tools"><button id="mChat" type="button" hidden></button><button id="mMic" type="button" hidden></button><button id="mDan" type="button"></button><button id="mView" type="button"></button><button id="mSet" type="button"></button></div></div>
-  <div id="pot" hidden></div><div id="log"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="from"></div><div id="hitm"></div><div id="cross" hidden></div><div id="ear"></div>
+  <div id="pot" hidden></div><div id="log"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="from"></div><div id="hitm"></div><div id="ko" role="status"><b id="koT"></b><small id="koS"></small></div><div id="cross" hidden></div><div id="ear"></div>
   <div id="stat"><span id="powr" hidden></span><div id="hrt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 14.500 2 8.200A5.200 5.200 0 0112 6a5.200 5.200 0 0110 2.200C22 14.500 12 21 12 21z"/></svg></div><div id="life"><div id="hp"></div><div id="sh"></div></div><button id="ammo" type="button" aria-label="Reload"></button></div>
   <div id="ctl"><div id="joy"><div id="knob"></div></div><div id="pad"><button id="bFire" type="button"></button><button id="bAim" type="button"></button><button id="bEat" type="button"></button><button id="bEgg" type="button"></button><button id="bFly" type="button"></button></div></div>
   <form class="line" id="chat" hidden><input id="msg" maxlength="60" autocomplete="off"><button id="send" type="submit"></button></form>
@@ -138,6 +138,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div class="row"><button class="ic" id="nBk" type="button"></button><button class="ic" id="nLv" type="button" hidden></button></div>
 </div>
 <div id="who" hidden></div><div id="emo" class="emo" hidden></div><div id="dan" hidden></div><small id="emoS" hidden></small>
+<button id="nx" type="button" hidden></button><div id="conf" aria-hidden="true"></div>
 <div id="rep" hidden><b id="repT"></b><small id="repS"></small></div>
 <div id="funB" hidden role="dialog" aria-modal="true"><div class="wr"><button id="funX" type="button" aria-label="X">✕</button><h3 id="funG"></h3><div id="goals"></div><h3 id="funH"></h3><div id="hens"></div><p id="funP"></p><h3 id="emoH" style="margin-top:12px"></h3><div id="emoL" class="emo"></div></div></div>
 <div id="how" hidden role="dialog" aria-modal="true"><div id="howT"></div><button id="howB" type="button"></button></div>
@@ -239,6 +240,14 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #hud #life{height:12px;border:0;box-shadow:none;background:rgba(34,22,28,.5);border-radius:6px;margin-left:16px}#hud #hp{background:#8cc56a}#hud #hp.low{background:#d8544c}#hud #hrt{width:24px;height:24px;left:-10px;bottom:23px}#hud #hrt svg{width:24px;height:24px;stroke:none;fill:#e0655e;filter:none}
 /* a little more room around the shoot button, so that a quick thumb never misses it */
 .touch #bFire::after{content:"";position:absolute;top:-12px;right:-12px;bottom:-12px;left:-12px;border-radius:50%}
+/* big words when I catch somebody: above the cross, never over it */
+#ko{position:absolute;left:0;right:0;top:max(calc(var(--st) + 46px),13%);text-align:center;opacity:0;pointer-events:none;text-shadow:var(--o)}#ko b{display:block;font:900 clamp(30px,6vw,56px)/1.05 "Baloo 2","Noto Sans Ethiopic",system-ui;color:#ffe14d}#ko small{display:inline-block;margin-top:2px;font-weight:800;font-size:15px;color:#c8f56a}#ko.on{animation:ko 1.5s both}@keyframes ko{0%{opacity:0;transform:scale(2.1) rotate(-5deg)}9%{opacity:1;transform:scale(.92) rotate(-3deg)}15%{transform:scale(1.04) rotate(-3deg)}20%{transform:scale(1) rotate(-3deg)}80%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:translateY(-14px) rotate(-3deg)}}
+#stat.gain #hrt{animation:gn .22s}@keyframes gn{50%{transform:scale(1.45)}}
+#nx{position:fixed;z-index:4;left:50%;bottom:calc(var(--sb) + 22px);transform:translateX(-50%);min-height:56px;padding:0 26px;border-radius:20px;border:3px solid var(--edge);background:var(--green);color:#fff;font-weight:800;font-size:20px;text-shadow:var(--o);box-shadow:0 4px 0 var(--edge)}#nx[hidden]{display:none}
+#conf{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:70}#conf i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;animation:cf 2.4s linear both}@keyframes cf{100%{transform:translate(var(--x),110vh) rotate(var(--r))}}.rot #conf i{animation-name:cfr}@keyframes cfr{100%{transform:translate(var(--x),110vw) rotate(var(--r))}}
+#end:not([hidden]) #stars svg:not(.off){animation:st .4s both cubic-bezier(.3,1.8,.5,1)}#end #stars svg:nth-child(1){animation-delay:.2s!important}#end #stars svg:nth-child(2){animation-delay:.42s!important;--y:-14px;--z:1.2}#end #stars svg:nth-child(3){animation-delay:.64s!important}@keyframes st{0%{opacity:0;transform:scale(2.6) rotate(-40deg)}100%{opacity:1;transform:translateY(var(--y,0)) scale(var(--z,1))}}#end:not([hidden]) #rank div{animation:rk .3s both}@keyframes rk{0%{opacity:0;transform:translateX(24px)}}
+.nxh{display:flex;align-items:center;margin-bottom:5px}.nxh img{width:38px;height:30px;object-fit:contain;filter:brightness(0) invert(1);opacity:.85}.nxh div{flex:1;height:15px;margin:0 8px;border:2px solid var(--edge);border-radius:9px;background:#5c1a30;overflow:hidden}.nxh i{display:block;height:100%;background:linear-gradient(#ffe36a,#f7a11c);transition:width .9s cubic-bezier(.2,.8,.3,1)}.nxh b{font-size:14px}
+@media (prefers-reduced-motion:reduce){#ko.on{animation-name:kc}@keyframes kc{0%,85%{opacity:1}100%{opacity:0}}#end #stars svg,#end #rank div{animation:none!important}}
 /* moving the buttons */
 #edG{display:block;width:100%;min-height:48px;margin-top:6px;border-radius:14px;border:2px solid #B3173F;background:#F2406F;color:#fff;font-weight:800;font-size:17px;text-shadow:none}#edG[hidden]{display:none}
 #edB{position:fixed;z-index:61;left:50%;top:calc(var(--st) + 10px);transform:translateX(-50%);padding:10px 14px 12px;border-radius:18px;background:rgba(34,18,26,.93);border:1.5px solid rgba(255,255,255,.4);color:#fff;text-align:center;white-space:nowrap;transition:opacity .15s}#edB[hidden]{display:none}#edB span{display:block;font-weight:700;font-size:15px;margin-bottom:8px}#edB div{display:flex;justify-content:center}#edB button{min-width:46px;min-height:44px;margin:0 4px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:16px;text-shadow:none}#edM,#edP{font-size:24px!important}#edB #edO{background:#3f9c46}
@@ -276,16 +285,16 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=27"></script>
-<script src="people.js?v=27"></script>
-<script src="world.js?v=27"></script>
-<script src="maps.js?v=27"></script>
-<script src="crowd.js?v=27"></script>
-<script src="hens.js?v=27"></script>
-<script src="fx.js?v=27"></script>
-<script src="fun.js?v=27"></script>
-<script src="emotes.js?v=27"></script>
-<script src="net.js?v=27"></script>
-<script src="game.js?v=27"></script>
+<script src="hen.js?v=28"></script>
+<script src="people.js?v=28"></script>
+<script src="world.js?v=28"></script>
+<script src="maps.js?v=28"></script>
+<script src="crowd.js?v=28"></script>
+<script src="hens.js?v=28"></script>
+<script src="fx.js?v=28"></script>
+<script src="fun.js?v=28"></script>
+<script src="emotes.js?v=28"></script>
+<script src="net.js?v=28"></script>
+<script src="game.js?v=28"></script>
 </body>
 </html>

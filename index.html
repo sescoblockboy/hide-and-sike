@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hide &amp; Sike"><link rel="apple-touch-icon" href="t/icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hide &amp; Sike"><link rel="apple-touch-icon" href="t/icon.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#b3173f">
+<script>/* Android and PC: the browser says that the game can be installed; kept for the button */addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.HSI=e;dispatchEvent(new Event("hsi"))})</script>
 <title>Hide and Sike</title>
 <meta name="claude:search" content="A competitive 3D hide and shoot game with six places: Addis Ababa, an Ethiopian taxi terminal, a night city, a graffiti block, a street court and an Ethiopian village, with a cheering crowd. Five players look like the hens and hide among real hens; everyone has a rifle and egg bombs, one round, one life, and the most points wins. First or third person view, joystick or WASD, against bots or with friends who have the page open, with chat and nearby voice. Small hen jobs, one surprise in each match (a dog, rain or corn), a replay of who got you, daily goals and special hens to win. Similar to prop hunt and hidden-in-plain-sight games.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Unbounded:wght@800&family=DM+Sans:wght@700;800&family=Noto+Sans+Ethiopic:wght@600;900&display=swap">
@@ -96,7 +97,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 @media (max-height:480px){.scr h1{font-size:46px}.go{width:78px;height:78px}.scr>*+*{margin-top:8px!important}.scr{padding-bottom:14px}#say{top:26%;font-size:30px}#stat{bottom:20px}#log{top:126px}#tip{top:56px}}
 @media (min-width:760px) and (pointer:fine){#pad{opacity:.85;transform:scale(.8);transform-origin:100% 100%}#stat{bottom:30px;width:260px}}
 </style>
-<div class="scr" id="menu">
+<div class="scr" id="menu"><button id="app" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v8h4.500L12 17.500 5.500 11H10zM4 19h16v2.500H4z"/></svg><span id="appT"></span></button>
   <button id="fun" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500l3.200 6.900 7.500.9-5.500 5.200 1.400 7.500L12 18.300 5.400 22l1.400-7.500L1.300 9.300l7.500-.9z"/></svg><b id="funN"></b></button><button id="help" type="button">?</button>
   <div id="cups"></div><div id="wal" class="birr"></div><button id="lang" type="button"></button><button id="gSet" type="button"></button>
   <h1 id="logo"><span>Hide</span><i>&amp;</i><span>Sike</span></h1><p id="mP">…</p><div id="prog"><div id="fill"></div></div>
@@ -111,6 +112,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
   <div class="sen"><span id="sT1"></span><div><button id="sM1" type="button" aria-label="-">−</button><input id="sR1" type="range" min="20" max="300" step="5"><button id="sP1" type="button" aria-label="+">+</button><b id="sN1"></b></div></div>
   <button id="edG" type="button" hidden></button>
   <div id="kb" hidden><h3 id="kbT"></h3><p id="kbH"></p><div id="kbL"></div><button id="kbR" type="button"></button></div></div></div>
+<div id="appB" hidden role="dialog" aria-modal="true"><div class="wr"><button id="appX" type="button" aria-label="×"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></button><h3 id="appH"></h3><div id="appL"></div><button id="appG" type="button" hidden></button></div></div>
 <div id="edB" hidden><span id="edT"></span><div><button id="edM" type="button">−</button><button id="edP" type="button">+</button><button id="edR" type="button"></button><button id="edO" type="button"></button></div></div>
 <div class="scr" id="room" hidden><div id="roomIn" class="wr"></div></div>
 <div class="scr" id="end" hidden><div id="stars"></div><img id="winH" alt=""><div id="endN" hidden></div><div id="endG"></div><h1 id="eT" style="font-size:clamp(36px,10vw,68px)"></h1><div id="rank"></div><div id="win"></div><div id="gain"></div><div id="rdy"></div><div class="row" style="align-items:center"><button class="ic" id="home" type="button"></button><button class="go" id="again" type="button"></button></div></div>
@@ -256,6 +258,10 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 /* phones: the settings side by side, so that everything is on one screen, and less in the way while playing */
 .touch #setB{padding:8px calc(var(--sr) + 10px) 8px calc(var(--sl) + 10px)}.touch #setB .wr{width:min(680px,100%);display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;padding:16px 70px 16px 18px;align-items:center;touch-action:pan-x pan-y}.touch #setB .wr>*{min-width:0;margin:0}.touch #setB #setX{position:absolute}.touch #setB label{height:50px;grid-column:1}.touch #setB #lg{grid-column:1}.touch #setB .sen{grid-column:2}.touch #setB .sen+.sen{grid-row:2}.touch #setB label+label+*{grid-row:3}.touch #setB label:nth-of-type(1),.touch #setB label:nth-of-type(1)~.sen:nth-of-type(2){grid-row:1}.touch #setB label:nth-of-type(2){grid-row:2}.touch #setB #edG{grid-column:2;grid-row:3}.touch #setB #kb{display:none}
 .touch #hud #board{width:104px;font-size:11.5px;line-height:1.3;border-radius:10px;padding:3px 0}.touch #hud #tip{font-size:13px;line-height:1.3;padding:5px 12px;max-width:calc(100% - 300px)}.touch #hud #job{font-size:14px;padding:3px 12px 3px 6px}
+/* the game as an app */
+#app{position:absolute;z-index:2;left:calc(var(--sl) + 14px);bottom:calc(var(--sb) + 12px);margin:0!important;display:flex;align-items:center;min-height:50px;padding:0 16px 0 10px;border-radius:16px;border:3px solid var(--edge);background:var(--green);color:#fff;font-weight:800;font-size:17px;text-shadow:var(--o);box-shadow:0 4px 0 var(--edge)}#app[hidden]{display:none}#app svg{width:26px;height:26px;margin-right:8px;fill:#fff}
+#appB{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(59,16,32,.6);padding:10px}#appB[hidden]{display:none}#appB .wr{position:relative;width:min(680px,100%);max-height:100%;overflow:auto;background:#FFF5EA;border:4px solid var(--edge);border-radius:24px;padding:16px;color:#3B1020;text-align:center}#appB h3{margin:4px 52px 14px;font-size:21px;line-height:1.2;color:#D62157}#appX{position:absolute;right:12px;top:10px;width:46px;height:46px;border-radius:14px;border:3px solid var(--edge);background:#F2406F;padding:9px}#appX svg{width:100%;height:100%}
+#appL{display:flex;justify-content:center;flex-wrap:wrap}#appL div{position:relative;flex:1 1 150px;max-width:200px;margin:0 6px 8px;padding:16px 8px 10px;border-radius:16px;background:#fff;border:2px solid #F0D2C6}#appL div::before{content:attr(data-n);position:absolute;left:8px;top:6px;width:26px;height:26px;border-radius:50%;background:#F2406F;color:#fff;font:800 15px/26px system-ui}#appL i{display:block;width:46px;height:46px;margin:0 auto 6px;color:#1677e8}#appL svg{width:100%;height:100%;fill:currentColor}#appL b{display:block;font-size:16px;line-height:1.25}#appL small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#7A4A58}#appL p{margin:4px 10px 12px;font-weight:700;font-size:17px}#appG{min-height:52px;padding:0 26px;margin-bottom:6px;border-radius:16px;border:3px solid var(--edge);background:var(--green);color:#fff;font-weight:800;font-size:18px;text-shadow:var(--o)}#appG[hidden]{display:none}
 /* moving the buttons */
 #edG{display:block;width:100%;min-height:48px;margin-top:6px;border-radius:14px;border:2px solid #B3173F;background:#F2406F;color:#fff;font-weight:800;font-size:17px;text-shadow:none}#edG[hidden]{display:none}
 #edB{position:fixed;z-index:61;left:50%;top:calc(var(--st) + 10px);transform:translateX(-50%);padding:10px 14px 12px;border-radius:18px;background:rgba(34,18,26,.93);border:1.5px solid rgba(255,255,255,.4);color:#fff;text-align:center;white-space:nowrap;transition:opacity .15s}#edB[hidden]{display:none}#edB span{display:block;font-weight:700;font-size:15px;margin-bottom:8px}#edB div{display:flex;justify-content:center}#edB button{min-width:46px;min-height:44px;margin:0 4px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:16px;text-shadow:none}#edM,#edP{font-size:24px!important}#edB #edO{background:#3f9c46}
@@ -293,16 +299,16 @@ html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}#hud,#hud *{touch-
 #room{padding:8px 16px}#roomIn{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-items:center;align-items:center;gap:7px 18px;margin:auto}#roomIn>*{margin:0!important}#roomIn>.cz-wait-head{grid-column:1/3}#roomIn>.cz-prize{grid-area:2/1}#roomIn>.cz-seats{grid-area:3/1}#roomIn>.cz-hint{grid-area:4/1}#roomIn>.cz-warn{grid-area:7/1/8/3}#roomIn>.seek{grid-area:3/2}#roomIn>.cz-setup{grid-area:2/2/5/3}#roomIn>.bid-btn{grid-area:5/2/7/3;min-height:56px}#roomIn>.cz-leave{grid-area:5/1;padding:4px}#roomIn>.tst{grid-area:6/1}.cz-setup>*+*{margin-top:8px}.seg button{padding:7px 12px}.cz-seats{max-width:none}.cz-seat{width:58px}.cz-seat .avatar{width:42px;height:42px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hen.js?v=29"></script>
-<script src="people.js?v=29"></script>
-<script src="world.js?v=29"></script>
-<script src="maps.js?v=29"></script>
-<script src="crowd.js?v=29"></script>
-<script src="hens.js?v=29"></script>
-<script src="fx.js?v=29"></script>
-<script src="fun.js?v=29"></script>
-<script src="emotes.js?v=29"></script>
-<script src="net.js?v=29"></script>
-<script src="game.js?v=29"></script>
+<script src="hen.js?v=30"></script>
+<script src="people.js?v=30"></script>
+<script src="world.js?v=30"></script>
+<script src="maps.js?v=30"></script>
+<script src="crowd.js?v=30"></script>
+<script src="hens.js?v=30"></script>
+<script src="fx.js?v=30"></script>
+<script src="fun.js?v=30"></script>
+<script src="emotes.js?v=30"></script>
+<script src="net.js?v=30"></script>
+<script src="game.js?v=30"></script>
 </body>
 </html>

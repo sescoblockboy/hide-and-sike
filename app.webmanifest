@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Hide & Sike",
+  "short_name": "Hide & Sike",
+  "description": "ተደበቅ፣ ተኩስ፣ አሸንፍ! Hide, shoot, win!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#b3173f",
+  "theme_color": "#b3173f",
+  "icons": [
+    { "src": "t/icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "t/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "t/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
